@@ -1,9 +1,9 @@
-vim.pack.add({ { src = "https://github.com/mason-org/mason.nvim", name = "mason" } })
-vim.pack.add({ { src = "https://github.com/mason-org/mason-lspconfig.nvim", name = "mason-lspconfig" } })
+vim.pack.add({ { src = "https://github.com/mason-org/mason.nvim", name = "mason", version = "v2.3.1" } })
+vim.pack.add({ { src = "https://github.com/mason-org/mason-lspconfig.nvim", name = "mason-lspconfig", version = "v2.3.0" } })
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-vim.pack.add({ { src = "https://github.com/neovim/nvim-lspconfig" } })
+vim.pack.add({ { src = "https://github.com/neovim/nvim-lspconfig", version = "v2.12.0" } })
 -- "neovim/nvim-lspconfig",
 -- "barreiroleo/ltex_extra.nvim",
 -- "saghen/blink.cmp",

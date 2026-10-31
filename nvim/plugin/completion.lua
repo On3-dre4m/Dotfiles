@@ -1,4 +1,4 @@
-vim.pack.add({ { src = "https://github.com/L3MON4D3/LuaSnip", name = "luasnip" } })
+vim.pack.add({ { src = "https://github.com/L3MON4D3/LuaSnip", name = "luasnip", version = "v2.5.0" } })
 vim.pack.add({ { src = "https://github.com/rafamadriz/friendly-snippets" } })
 -- "L3MON4D3/LuaSnip"
 -- "rafamadriz/friendly-snippets"
