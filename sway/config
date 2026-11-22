@@ -1,11 +1,35 @@
+#=============================================================================
+#  SWAY CONFIG
+#=============================================================================
+#  Personal Wayland (sway) configuration: general settings, key bindings,
+#  window rules, appearance, input, monitors, and workarounds.
+#
+#  Search for a section number (e.g. "# 4.") to jump to it.
+#=============================================================================
+#
+#  TABLE OF CONTENTS
+#  -----------------
+#   0.  GENERAL
+#   1.  STATUS BAR
+#   2.  START-UP APPLICATIONS
+#   3.  KEY MAPPINGS
+#   4.  WORKSPACE + WINDOW
+#   5.  COLOR + LAYOUT
+#   6.  INPUT
+#   7.  MONITOR
+#   99. FIX BUGS
+#
+#=============================================================================
+
+#---------------------------------------------
+# 0. GENERAL                 
+#---------------------------------------------
+
+# Share session env (display, sway socket, cursor) with systemd and D-Bus services.
 exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
 
 exec hash dbus-update-activation-environment 2>/dev/null && \
      dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
-
-
-# Force the MATE agent to recognize the Wayland display backend
-exec_always /usr/libexec/polkit-mate-authentication-agent-1
 
 set $mod Mod4
 
@@ -171,6 +195,7 @@ bar {
         swaybar_command waybar
 }
 
+
 #---------------------------------------------
 # 2. START-UP APPLICATIONS                
 #---------------------------------------------
@@ -178,6 +203,10 @@ bar {
 # exec polybar --reload -c $HOME/.config/polybar/config.ini &
 # exec_always --no-startup-id lxpolkit
 # exec_always  /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+
+# Force the MATE agent to recognize the Wayland display backend
+exec_always /usr/libexec/polkit-mate-authentication-agent-1
+
 exec --no-startup-id fcitx5 -d
 exec input-remapper-control --command autoload
 # exec gammastep -x
@@ -211,7 +240,7 @@ set $mode_k  []
 set $mode_l  []
 bindsym $mod+o mode "$mode_launcher"
 mode "$mode_launcher" {
-    bindsym b mode "default", exec  vivaldi --password-store=gnome-libsecret --ozone-platform=x11
+    bindsym b mode "default", exec  firefox
     bindsym c mode "default", exec  copyq show
     bindsym d mode "default", fullscreen disable exec wnb
     bindsym e mode "default", exec  thunderbird
@@ -233,12 +262,15 @@ bindsym $mod+Ctrl+Down exec  pactl set-sink-volume 0 -5%
 bindsym $mod+d exec "rofi -modi drun,run -show drun -monitor $(swaymsg -t get_outputs | jq -r '.[] | select(.focused == true) | .name')"
 bindsym Mod1+Tab exec "rofi -modi window,run -show window -monitor $(swaymsg -t get_outputs | jq -r '.[] | select(.focused == true) | .name')"
 
+
 #---------------------------------------------
 # 4. WORKSPACE + WINDOW
 #---------------------------------------------
-assign [app_id="(?i)Vivaldi-stable"] $ws2
-for_window [app_id="(?i)Vivaldi-stable"] focus
+assign [app_id="(?i)firefox"] $ws2
+for_window [app_id="(?i)firefox"] focus
 
+# use `swaymsg -t get_tree`
+# find out "app_id"
 assign [app_id="(?i)calibre-gui"] $ws3
 for_window [app_id="(?i)calibre-gui"] focus
 
@@ -250,6 +282,7 @@ for_window [app_id="(?i)thunderbird-esr"] focus
 
 assign [app_id="(?i)Vmware"] $ws5
 
+# (Optional) Default floating windows
 for_window [app_id="(?i)Pavucontrol"] floating enable
 for_window [app_id="(?i)Gnome-calculator"] floating enable
 for_window [app_id="(?i)Gufw.py"] floating enable
@@ -261,7 +294,7 @@ for_window [app_id="(?i)Wnb"] floating enable
 for_window [app_id="(?i)Rhythmbox"] floating enable, resize set 1500 900
 for_window [app_id="(?i)Gnome-disks"] floating enable
 
-# for_window [title="NotebookLM"] move to workspace $ws1
+# Hardcode the application's title
 for_window [app_id="(?i)Peek"] title_format "Peek", border pixel 2 
 for_window [app_id="(?i)Zotero"] title_format "Zotero", border pixel 2
 for_window [app_id="(?i)Calibre"] title_format "Calibre"
@@ -275,6 +308,7 @@ workspace $ws1 output HDMI-A-1 eDP-1
 workspace $ws2 output HDMI-A-1 eDP-1
 workspace $ws3 output HDMI-A-1 eDP-1
 workspace $ws4 output eDP-1
+
 
 #---------------------------------------------
 # 5. COLOR + LAYOUT
@@ -304,6 +338,7 @@ bindsym $mod+Shift+Right gaps outer current plus 2
 popup_during_fullscreen smart
 focus_follows_mouse yes
 
+
 #---------------------------------------------
 # 6. INPUT
 #---------------------------------------------
@@ -311,7 +346,11 @@ focus_follows_mouse yes
 input "type:touchpad" {
     natural_scroll enabled
     tap enabled
+    tap_button_map lrm
+    drag enabled
+    drag_lock disabled
     dwt enabled
+    click_method clickfinger
     # scroll_factor 1.0 
 }
 
@@ -323,7 +362,6 @@ bindgesture swipe:3:down workspace back_and_forth
 
 bindgesture swipe:4:up fullscreen enable
 bindgesture swipe:4:down fullscreen disable
-
 
 
 #---------------------------------------------
@@ -347,6 +385,8 @@ output * max_render_time off
 output HDMI-A-1 power on
 output HDMI-A-1 mode 1920x1080@143.981Hz pos 0 0
 
+# Detect displays and apply mode-based plan
+exec_always ~/.config/sway/scripts/display_monitor_selector.sh
 
 
 #---------------------------------------------
@@ -360,9 +400,9 @@ exec --no-startup-id /usr/libexec/xdg-desktop-portal -r
 
 #### Flameshot
 ## Keymap issue 
-# bindsym Print exec sh -c '~/Downloads/AppImage/Flameshot.AppImage screen -e -c -n $(swaymsg -t get_outputs | jq "to_entries[] | select(.value.focused) | .key")'
+bindsym Print exec sh -c 'QT_QPA_PLATFORM=wayland ~/Downloads/AppImage/Flameshot.AppImage screen -e -p ~/Pictures -n $(swaymsg -t get_outputs | jq "to_entries[] | select(.value.focused) | .key") && wl-copy -t image/png < "$(ls -t ~/Pictures/*.png | head -1)"'
 # Alternative:
-bindsym Print exec sh -c 'grimshot savecopy area ~/Pictures/$(date +\'%Y-%m-%d_W%V_%H-%M-%S\').png'
+# bindsym Print exec sh -c '~/.config/sway/scripts/grimshot.sh'
 
 #### Graphical UFW
 exec --no-startup-id xhost +local:root
