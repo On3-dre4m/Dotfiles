@@ -1,4 +1,5 @@
 vim.pack.add({ { src = "https://github.com/lewis6991/gitsigns.nvim", name = "gitsigns", version = "v2.1.0" } })
+vim.pack.add({ { src = "https://github.com/esmuellert/codediff.nvim", name = "codediff", version = "v4.0.8" } })
 -- 		"lewis6991/gitsigns.nvim",
 require("gitsigns").setup({
 	-- See `:help gitsigns.txt`
@@ -77,3 +78,26 @@ require("gitsigns").setup({
 		map("n", "<leader>gts", gitsigns.toggle_signs, { silent = true, desc = "Gitsigns [T]oggle Word Diff" })
 	end,
 })
+
+require("codediff").setup({
+	explorer = {
+		width = 50,
+		auto_open_on_cursor = true,
+		view_mode = "tree", -- "list" or "tree"
+		line_stats = {
+			enabled = true,
+		},
+	},
+	diff = {
+		compact = true,
+		compact_context_lines = 8,
+		-- compact_sync_folds = true, -- open/close folds in both panes together
+	},
+	keymaps = {
+		view = {},
+	},
+})
+
+vim.keymap.set("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "Toggle CodeDiff" })
+vim.keymap.set("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
+vim.keymap.set("n", "<leader>dH", "<cmd>CodeDiff history<cr>", { desc = "File history (repo)" })
