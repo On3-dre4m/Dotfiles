@@ -188,7 +188,7 @@ vim.keymap.set("n", "<leader>ff", function()
 		format = "file",
 		show_empty = true,
 		hidden = true,
-		ignored = true,
+		ignored = false,
 		follow = false,
 		supports_live = true,
 		layout = { preset = "vscode" },
@@ -224,7 +224,7 @@ vim.keymap.set("n", "<leader>fr", function()
 		format = "register",
 		preview = "preview",
 		confirm = { "copy", "close" },
-		layout = { preset = "vscode" },
+		-- layout = { preset = "vscode" },
 	})
 end, { desc = "[F]ind [R]egisters" })
 
