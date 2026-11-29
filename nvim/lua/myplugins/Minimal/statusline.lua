@@ -327,7 +327,7 @@ H.create_default_hl = function()
   set_default_hl('MiniStatuslineModeOther',   { link = 'IncSearch' })
 
   set_default_hl('MiniStatuslineDevinfo',  { link = 'StatusLine' })
-  set_default_hl('MiniStatuslineFilename', { link = 'StatusLineNC' })
+  set_default_hl('MiniStatuslineFilename', { link = 'StatusLine' })
   set_default_hl('MiniStatuslineFileinfo', { link = 'StatusLine' })
   set_default_hl('MiniStatuslineInactive', { link = 'StatusLineNC' })
 end
