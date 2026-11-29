@@ -12,3 +12,6 @@ require("vim-usercmds")
 
 require("myplugins.Minimal.floater")
 require("myplugins.Minimal.statusline").setup()
+
+require("utils.tabline").setup()
+vim.o.tabline = "%!v:lua.require('utils.tabline').render()"
