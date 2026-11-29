@@ -54,19 +54,19 @@ require("gitsigns").setup({
 		end)
 
 		-- Actions
-		map("n", "<leader>gs", gitsigns.stage_hunk, { silent = true, desc = "Gitsigns [S]tage Hunk" })
-		map("n", "<leader>grr", gitsigns.reset_hunk, { silent = true, desc = " Gitsigns [R]eset Hunk" })
+		-- Hunk Staging (toggle mode)
+		map("n", "<leader>gh", function()
+			gitsigns.stage_hunk()
+		end, { silent = true, desc = "Toggle Stage [H]unk" })
 
-		map("v", "<leader>gs", function()
-			gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }, { silent = true, desc = "Gitsigns [S]tage Hunk" })
-		end)
-
-		map("v", "<leader>grr", function()
-			gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }, { silent = true, desc = " Gitsigns [R]eset Hunk" })
-		end)
-
-		map("n", "<leader>gS", gitsigns.stage_buffer, { silent = true, desc = "Gitsigns [S]tage BUFFER" })
-		map("n", "<leader>gR", gitsigns.reset_buffer, { silent = true, desc = "Gitsigns [R]eset BUFFER" })
+		map("n", "<leader>gs", function()
+			local gs = require("gitsigns")
+			if #(gs.get_hunks() or {}) > 0 then
+				gs.stage_buffer()
+			else
+				gs.reset_buffer_index()
+			end
+		end, { silent = true, desc = "Toggle [S]tage Buffer" })
 		map("n", "<leader>gp", gitsigns.preview_hunk, { silent = true, desc = "Gitsigns [P]review HUNK" })
 		map("n", "<leader>gi", gitsigns.preview_hunk_inline, { silent = true, desc = "Gitsigns [P]review inline HUNK" })
 
