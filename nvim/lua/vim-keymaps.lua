@@ -34,6 +34,7 @@ vim.keymap.set("n", "x", '"_x', {})
 vim.keymap.set("n", "<leader>to", ":tabnew<CR>", {}) -- open new tab
 vim.keymap.set("n", "<leader>tx", ":tabclose<CR>", {}) -- close current tab
 vim.keymap.set("n", "<leader>tn", ":tabnext<CR>", {}) -- close current tab
+vim.keymap.set("n", "<leader>tp", ":tabprev<CR>", {}) -- close current tab
 
 -- Buffers
 vim.keymap.set("n", "<leader>bb", "<C-^>", { desc = "Switch to alternate buffer" })
@@ -45,7 +46,7 @@ vim.keymap.set("n", "<leader>bp", ":bprevious<cr>", { desc = "Switch to alternat
 vim.keymap.set("n", "<leader>v", "<C-w>v<C-w><C-l>", {}) -- split window vertically
 vim.keymap.set("n", "<leader>h", "<C-w>s<C-w><C-j>", {}) -- split window horizontally
 
-vim.keymap.set("n", "<leader>cc", "<cmd>bdelete!<CR>", { silent = true, desc = "[C]lose [C]urrent Buffer Line" })
+vim.keymap.set("n", "<leader>cc", "<cmd>bdelete<CR>", { silent = true, desc = "[C]lose [C]urrent Buffer Line" })
 
 -- Stay in indent mode
 vim.keymap.set("v", "<", "<gv", {})
@@ -58,8 +59,15 @@ vim.keymap.set("v", "p", '"_dP', {})
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 
 -- Diagnostic keymaps
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic message" })
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next diagnostic message" })
+-- Deprecated
+-- vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic message" })
+-- vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next diagnostic message" })
+vim.keymap.set("n", "[d", function()
+	vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Go to previous diagnostic" })
+vim.keymap.set("n", "]d", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Go to next diagnostic" })
 
 -- Language Server Protocol (LSP) keymaps
 vim.keymap.set("n", "K", function()
