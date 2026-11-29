@@ -133,3 +133,15 @@ vim.keymap.set("i", "<Tab>", function()
 		return "<Tab>"
 	end
 end, { expr = true, noremap = true })
+
+vim.keymap.set("v", "<leader>yc", function()
+	require("utils.editor").copy_as_codeblock()
+end, { desc = "[Y]ank as [C]ode block" })
+
+vim.keymap.set("n", "<leader>yp", function()
+	require("utils.editor").yank_relative_path_with_line()
+end, { desc = "[Y]ank relative file[p]ath" })
+
+vim.keymap.set("n", "<leader>yP", function()
+	require("utils.editor").yank_absolute_path_with_line()
+end, { desc = "[Y]ank absolute file[p]ath" })
