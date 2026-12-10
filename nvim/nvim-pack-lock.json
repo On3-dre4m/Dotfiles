@@ -77,6 +77,11 @@
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
+    "render-markdown": {
+      "rev": "b3d6a251f7755a7095e637db387e2b8eb6964ca7",
+      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+      "version": "'v8.15.0'"
+    },
     "resession": {
       "rev": "cc819b0489938d03e4f3532a583354f0287c015b",
       "src": "https://github.com/stevearc/resession.nvim",
