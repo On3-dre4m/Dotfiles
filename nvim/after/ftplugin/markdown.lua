@@ -1,3 +1,5 @@
+require("utils.indent").set(2)
+
 local set = vim.opt_local
 
 set.textwidth = 80
