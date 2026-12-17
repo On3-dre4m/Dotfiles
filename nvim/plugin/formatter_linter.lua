@@ -47,7 +47,7 @@ conform.setup({
 
 -- Another option to format specific filetypes
 vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = { "*.lua", "*.md", "*.py" },
+	pattern = { "*.lua", "*.py" },
 	callback = function(args)
 		require("conform").format({ bufnr = args.buf })
 	end,
