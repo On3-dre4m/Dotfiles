@@ -68,6 +68,10 @@ require("gitsigns").setup({
 				gs.reset_buffer_index()
 			end
 		end, { silent = true, desc = "Toggle [S]tage Buffer" })
+
+		map("n", "<leader>gr", gitsigns.reset_hunk)
+		map("n", "<leader>gR", gitsigns.reset_buffer)
+
 		map("n", "<leader>gp", gitsigns.preview_hunk, { silent = true, desc = "Gitsigns [P]review HUNK" })
 		map("n", "<leader>gi", gitsigns.preview_hunk_inline, { silent = true, desc = "Gitsigns [P]review inline HUNK" })
 
