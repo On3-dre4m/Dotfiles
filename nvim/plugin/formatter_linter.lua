@@ -1,16 +1,4 @@
 vim.pack.add({ { src = "https://github.com/stevearc/conform.nvim", name = "conform", version = "v9.1.0" } })
----Custom function
-local function find_clang_format_file()
-	local cwd = vim.fn.getcwd()
-	local file = cwd .. "/.clang-format"
-
-	if vim.fn.filereadable(file) == 1 then
-		return true
-	else
-		return false
-	end
-end
----
 
 local conform = require("conform")
 conform.setup({
@@ -25,14 +13,10 @@ conform.setup({
 	},
 	formatters = {
 		clang_format = {
-			args = function()
-				if find_clang_format_file() then
-					vim.notify("Using .clang-format file", vim.log.levels.WARN)
-				else
-					vim.notify("Using the default format", vim.log.levels.WARN)
-				end
-				return { "-assume-filename", "$FILENAME" }
-			end,
+			prepend_args = {
+				"--style=file",
+				"--fallback-style=LLVM",
+			},
 		},
 		latexindent = {
 			prepend_args = {},
