@@ -6,7 +6,7 @@ alias l='ls -CF'
 alias gg='lazygit'
 alias gs='git status'
 alias gc='git clone'
-alias gl='git --no-pager log --oneline --graph --parents'
+alias gl='git log --oneline --graph --parents'
 
 alias cdVault='cd /mnt/HahaZone/Workplace/Obsidian/Vault'
 alias cdVideo='cd /mnt/HahaZone/USER/Downloads/Videos'
