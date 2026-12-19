@@ -37,6 +37,13 @@ is_charging() {
     return 0
 }
 
+# Name of the first active internal panel (eDP-*, LVDS-*, DSI-*), empty if none
+internal_output() {
+    swaymsg -t get_outputs -r | jq -r '
+        [.[] | select(.active and (.name | test("^(eDP|LVDS|DSI)-")))]
+        | first.name // empty'
+}
+
 # Prints the mode of output <name> at <w>x<h> whose refresh rate is closest
 # to <hz>, formatted for `swaymsg output ... mode` (e.g. 1920x1080@60.004Hz).
 # Prints nothing if the output has no mode at that resolution.
@@ -55,6 +62,13 @@ pick_mode() {
 case "$COUNT" in
     1)
         name=${OUTPUTS[0]}
+        internal=$(internal_output)
+
+        if [[ $name != "$internal" ]]; then
+            # External monitor only: leave its mode alone
+            notify_displays
+            exit 0
+        fi
 
         # Check the current status of battery
         if is_charging; then target_hz=$HZ_AC; else target_hz=$HZ_BATTERY; fi
@@ -66,7 +80,7 @@ case "$COUNT" in
                 notify "$name: failed to set mode $mode"
             fi
         else
-            notify "$name: no mode "$mode" available"
+            notify "$name: no ${WIDTH}x${HEIGHT} mode available"
         fi
         ;;
     2)
