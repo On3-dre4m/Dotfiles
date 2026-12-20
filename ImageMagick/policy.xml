@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policymap [
+  <!ELEMENT policymap (policy)*>
+  <!ATTLIST policymap
+    xmlns CDATA #FIXED ""
+  >
+
+  <!ELEMENT policy EMPTY>
+  <!ATTLIST policy
+    xmlns   CDATA   #FIXED ""
+    domain  NMTOKEN #REQUIRED
+    name    NMTOKEN #IMPLIED
+    pattern CDATA   #IMPLIED
+    rights  NMTOKEN #IMPLIED
+    stealth NMTOKEN #IMPLIED
+    value   CDATA   #IMPLIED
+  >
+]>
+
+<policymap>
+    <!-- ===== Resource limits (tune to your machine) ===== -->
+    <policy domain="resource" name="memory" value="2GiB"/>
+    <policy domain="resource" name="map" value="4GiB"/>
+    <policy domain="resource" name="disk" value="8GiB"/>
+    <policy domain="resource" name="area" value="1GP"/>
+    <policy domain="resource" name="width" value="64KP"/>
+    <policy domain="resource" name="height" value="64KP"/>
+    <policy domain="resource" name="list-length" value="128"/>
+    <policy domain="resource" name="file" value="768"/>
+    <policy domain="resource" name="thread" value="4"/>
+    <policy domain="resource" name="time" value="3600"/>
+    <policy domain="resource" name="max-memory-request" value="2GiB"/>
+    <policy domain="resource" name="max-profile-size" value="1MiB"/>
+
+    <!-- ===== System / cache ===== -->
+    <policy domain="system" name="precision" value="6"/>
+    <policy domain="cache" name="memory-map" value="anonymous"/>
+    <policy domain="cache" name="shared-secret" value="change-me-random-string" stealth="true"/>
+
+     <!-- ===== Step 1: deny everything ===== -->
+    <policy domain="delegate" rights="none" pattern="*"/>
+    <policy domain="coder" rights="none" pattern="*"/>
+
+    <!-- ===== Step 2: allow common raster image formats ===== -->
+    <policy domain="coder" rights="read|write" pattern="{JPEG,JPG,PNG,GIF,WEBP,BMP,TIFF,TIF,HEIC,HEIF,AVIF,ICO}"/>
+
+    <!-- ===== Step 3: internal helper coders that ImageMagick commands rely on ===== -->
+    <policy domain="coder" rights="read|write" pattern="{PNG8,PNG24,PNG32,PNG48,PNG64,PNG00,MPR,MPRI,RGB,RGBA,GRAY,PNM,PPM,PGM,PBM}"/>
+    <policy domain="coder" rights="read" pattern="{XC,CANVAS,GRADIENT,PATTERN,LABEL,CAPTION}"/>
+
+    <!-- ===== Step 4: explicit deny for documents (defense in depth, must come last) ===== -->
+    <policy domain="coder" rights="none" pattern="{PDF,PS,PS2,PS3,EPS,EPS2,EPS3,EPSF,EPSI,EPT,EPI,XPS,PCL,AI,HTML,HTM,TXT,TEXT,SVG,MSVG,MVG,MSL,URL,HTTP,HTTPS,FTP,EPHEMERAL}"/>
+</policymap>
