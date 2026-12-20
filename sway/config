@@ -247,6 +247,7 @@ mode "$mode_launcher" {
     bindsym m mode "default", exec  rhythmbox
     bindsym n mode "default", exec  swaync-client -t -sw
     bindsym p mode "default", exec  vlc
+    bindsym t mode "default", exec  foot
     ## back to normal: Enter or Escape or $mod+r
     bindsym Return mode "default"
     bindsym Escape mode "default"
