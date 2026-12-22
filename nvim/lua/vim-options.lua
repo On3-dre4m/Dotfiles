@@ -14,6 +14,7 @@ vim.g.maplocalleader = ","
 vim.opt.modeline = false
 vim.opt.modelines = 0
 
+vim.opt.updatetime = 300 -- CursorHold delay (ms)
 vim.diagnostic.config({ virtual_lines = { current_line = true }, float = { border = "rounded" } })
 vim.g.lazy_timeout = 0
 
