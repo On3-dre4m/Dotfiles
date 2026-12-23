@@ -15,10 +15,10 @@ vim.lsp.config("*", { capabilities = capabilities }) -- Enable `blink.cmp` AutoC
 -- To avoid false recognizing LSP instead of formatter/linter
 vim.lsp.enable("stylua", false)
 vim.lsp.enable("harper_ls", false)
-vim.lsp.enable("ruff", false)
 
 vim.lsp.enable("lua_ls")
--- vim.lsp.enable("clangd")
+vim.lsp.enable("ruff")
+vim.lsp.enable("clangd")
 vim.lsp.enable("ty")
 -- vim.lsp.enable("texlab")
 -- vim.lsp.enable("markdown_oxide")

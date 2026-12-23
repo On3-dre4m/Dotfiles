@@ -6,7 +6,7 @@ conform.setup({
 		lua = { "stylua" },
 		c = { "clang_format" },
 		cpp = { "clang_format" },
-		python = { "isort", "black" },
+		python = { "ruff_organize_imports", "ruff_format" },
 		markdown = { "prettierd" },
 		tex = { "latexindent" },
 		json = { "prettierd" },
@@ -22,20 +22,20 @@ conform.setup({
 			prepend_args = {},
 		},
 	},
-	format_on_save = {
-		lsp_fallback = true,
-		async = false,
-		timeout_ms = 500,
-	},
+	-- format_on_save = {
+	-- 	lsp_fallback = true,
+	-- 	async = false,
+	-- 	timeout_ms = 500,
+	-- },
 })
 
 -- Another option to format specific filetypes
-vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = { "*.lua", "*.py" },
-	callback = function(args)
-		require("conform").format({ bufnr = args.buf })
-	end,
-})
+-- vim.api.nvim_create_autocmd("BufWritePre", {
+-- 	pattern = { "*.lua", "*.py" },
+-- 	callback = function(args)
+-- 		require("conform").format({ bufnr = args.buf })
+-- 	end,
+-- })
 
 vim.keymap.set("n", "<leader>mp", function()
 	conform.format({
